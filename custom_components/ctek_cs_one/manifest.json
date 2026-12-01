@@ -1,0 +1,27 @@
+{
+  "domain": "ctek_cs_one",
+  "name": "CTEK CS ONE",
+  "bluetooth": [
+    {
+      "local_name": "CS_ONE*",
+      "connectable": true
+    },
+    {
+      "manufacturer_id": 2427,
+      "connectable": true
+    }
+  ],
+  "codeowners": [
+    "@TurboJonte"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "bluetooth_adapters"
+  ],
+  "documentation": "https://github.com/TurboJonte/ha-ctek-cs-one-ble",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/TurboJonte/ha-ctek-cs-one-ble/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}
