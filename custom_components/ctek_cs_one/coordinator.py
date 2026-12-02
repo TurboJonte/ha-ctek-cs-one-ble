@@ -20,6 +20,7 @@ from .const import (
     CHAR_AMBIENT_TEMPERATURE,
     CHAR_BATTERY_VOLTAGE,
     CHAR_CHARGE_STATE,
+    CHAR_CHARGE_STEP,
     CHAR_CHARGE_TIME,
     CHAR_CURRENT_OUTPUT,
     CHAR_DETECTED_BATTERY_TYPE,
@@ -36,6 +37,8 @@ from .const import (
     CHAR_SERIAL_NUMBER,
     CHAR_STATE_OF_CHARGE,
     CHAR_STORED_PROGRAMS,
+    CHAR_TOTAL_CHARGE_TIME,
+    CHAR_TOTAL_CHARGED,
     CHAR_WAKEUP_BUTTON,
     CHARGE_STATES,
     CONNECT_TIMEOUT,
@@ -255,6 +258,12 @@ class CsOneCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             data["charge_time"] = _uint(raw)
         elif key == CHAR_ENERGY_CHARGED:
             data["energy_charged"] = _uint(raw)
+        elif key == CHAR_TOTAL_CHARGE_TIME:
+            data["total_charge_time"] = _uint(raw[:4])
+        elif key == CHAR_TOTAL_CHARGED:
+            data["total_charged"] = _uint(raw[:4])
+        elif key == CHAR_CHARGE_STEP:
+            data["charge_step"] = _uint(raw[:2])
         elif key == CHAR_ERROR_CODE:
             data["error_code"] = _uint(raw[:4])
         elif key == CHAR_LED_INTENSITY:
@@ -278,6 +287,9 @@ class CsOneCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     CHAR_ESTIMATED_CAPACITY,
                     CHAR_CHARGE_TIME,
                     CHAR_ENERGY_CHARGED,
+                    CHAR_TOTAL_CHARGE_TIME,
+                    CHAR_TOTAL_CHARGED,
+                    CHAR_CHARGE_STEP,
                     CHAR_ERROR_CODE,
                     CHAR_LED_INTENSITY,
                 ):

@@ -111,17 +111,40 @@ SENSORS: tuple[CsOneSensorDescription, ...] = (
         translation_key="estimated_capacity",
         entity_category=EntityCategory.DIAGNOSTIC,
     ),
+    # Session counters (reset when a new charge starts); whole units only.
     CsOneSensorDescription(
         key="charge_time",
         translation_key="charge_time",
-        entity_category=EntityCategory.DIAGNOSTIC,
-        entity_registry_enabled_default=False,
+        device_class=SensorDeviceClass.DURATION,
+        state_class=SensorStateClass.MEASUREMENT,
+        native_unit_of_measurement=UnitOfTime.HOURS,
     ),
     CsOneSensorDescription(
         key="energy_charged",
         translation_key="energy_charged",
+        state_class=SensorStateClass.TOTAL_INCREASING,
+        native_unit_of_measurement="Ah",
+    ),
+    # Lifetime counters of the charger.
+    CsOneSensorDescription(
+        key="total_charge_time",
+        translation_key="total_charge_time",
+        device_class=SensorDeviceClass.DURATION,
+        state_class=SensorStateClass.TOTAL_INCREASING,
+        native_unit_of_measurement=UnitOfTime.HOURS,
         entity_category=EntityCategory.DIAGNOSTIC,
-        entity_registry_enabled_default=False,
+    ),
+    CsOneSensorDescription(
+        key="total_charged",
+        translation_key="total_charged",
+        state_class=SensorStateClass.TOTAL_INCREASING,
+        native_unit_of_measurement="Ah",
+        entity_category=EntityCategory.DIAGNOSTIC,
+    ),
+    CsOneSensorDescription(
+        key="charge_step",
+        translation_key="charge_step",
+        entity_category=EntityCategory.DIAGNOSTIC,
     ),
     CsOneSensorDescription(
         key="error_code",

@@ -5,7 +5,9 @@
       "user": {
         "title": "Select your CTEK CS ONE",
         "description": "Pairing is needed once: disconnect the battery and power-cycle the charger right after adding it (the charger accepts pairing for 2 minutes after power-on). Keep the CTEK app closed meanwhile.",
-        "data": { "address": "Charger" }
+        "data": {
+          "address": "Charger"
+        }
       },
       "bluetooth_confirm": {
         "description": "Set up {name}? Pairing is needed once: disconnect the battery and power-cycle the charger right after adding it (the charger accepts pairing for 2 minutes after power-on)."
@@ -18,9 +20,15 @@
   },
   "entity": {
     "sensor": {
-      "battery_voltage": { "name": "Battery voltage" },
-      "charging_current": { "name": "Charging current" },
-      "charging_power": { "name": "Charging power" },
+      "battery_voltage": {
+        "name": "Battery voltage"
+      },
+      "charging_current": {
+        "name": "Charging current"
+      },
+      "charging_power": {
+        "name": "Charging power"
+      },
       "charge_state": {
         "name": "Charge state",
         "state": {
@@ -41,20 +49,53 @@
           "stopped": "Stopped"
         }
       },
-      "program": { "name": "Program" },
-      "state_of_charge": { "name": "State of charge" },
-      "internal_temperature": { "name": "Internal temperature" },
-      "led_intensity": { "name": "LED brightness" },
-      "remaining_time": { "name": "Remaining time" },
-      "ambient_temperature": { "name": "Ambient temperature (raw)" },
-      "detected_battery_type": { "name": "Detected battery type (raw)" },
-      "estimated_capacity": { "name": "Estimated capacity (raw)" },
-      "charge_time": { "name": "Charge time (raw)" },
-      "energy_charged": { "name": "Energy charged (raw)" },
-      "error_code": { "name": "Error code" }
+      "program": {
+        "name": "Program"
+      },
+      "state_of_charge": {
+        "name": "State of charge"
+      },
+      "internal_temperature": {
+        "name": "Internal temperature"
+      },
+      "led_intensity": {
+        "name": "LED brightness"
+      },
+      "remaining_time": {
+        "name": "Remaining time"
+      },
+      "ambient_temperature": {
+        "name": "Ambient temperature (raw)"
+      },
+      "detected_battery_type": {
+        "name": "Detected battery type (raw)"
+      },
+      "estimated_capacity": {
+        "name": "Estimated capacity (raw)"
+      },
+      "charge_time": {
+        "name": "Charge time"
+      },
+      "energy_charged": {
+        "name": "Charged this session"
+      },
+      "error_code": {
+        "name": "Error code"
+      },
+      "total_charge_time": {
+        "name": "Total charge time"
+      },
+      "total_charged": {
+        "name": "Total charged"
+      },
+      "charge_step": {
+        "name": "Charge step"
+      }
     },
     "button": {
-      "wake_up": { "name": "Wake up battery" }
+      "wake_up": {
+        "name": "Wake up battery"
+      }
     }
   }
 }

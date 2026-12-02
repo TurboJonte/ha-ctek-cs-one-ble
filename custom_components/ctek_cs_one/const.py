@@ -33,10 +33,13 @@ CHAR_DETECTED_BATTERY_TYPE = (SERVICE_DATA, _uuid16(0x08))  # uint8
 CHAR_ESTIMATED_CAPACITY = (SERVICE_DATA, _uuid16(0x09))
 CHAR_AMBIENT_TEMPERATURE = (SERVICE_DATA, _uuid16(0x0A))
 CHAR_REMAINING_TIME = (SERVICE_DATA, _uuid16(0x0B))  # uint8, 255 = unknown
-CHAR_CHARGE_TIME = (SERVICE_DATA, _uuid16(0x0C))
-CHAR_ENERGY_CHARGED = (SERVICE_DATA, _uuid16(0x0D))
+CHAR_CHARGE_TIME = (SERVICE_DATA, _uuid16(0x0C))  # uint16, whole hours this session
+CHAR_ENERGY_CHARGED = (SERVICE_DATA, _uuid16(0x0D))  # uint16, whole Ah this session
 CHAR_ERROR_CODE = (SERVICE_DATA, _uuid16(0x0E))  # uint32
+CHAR_TOTAL_CHARGE_TIME = (SERVICE_DATA, _uuid16(0x0F))  # uint32, lifetime hours
+CHAR_TOTAL_CHARGED = (SERVICE_DATA, _uuid16(0x10))  # uint32, lifetime Ah
 CHAR_INTERNAL_TEMPERATURE = (SERVICE_DATA, _uuid16(0x11))  # sint8, degC
+CHAR_CHARGE_STEP = (SERVICE_DATA, _uuid16(0x12))  # uint16, internal step of the charge curve
 
 CHAR_PROGRAM_ID = (SERVICE_CONTROL, _uuid16(0x02))  # uint16, read/write/notify
 CHAR_WAKEUP_BUTTON = (SERVICE_CONTROL, _uuid16(0x06))  # write uint8 1
